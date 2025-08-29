@@ -42,7 +42,7 @@ app.post('/api/chat', async (req, res) => {
         const { messages } = req.body;
         if(!Array.isArray(messages)) throw new Error("messages must be an array ");
         const contents = messages.map(msg => ({ 
-            text: msg.role,
+            role: msg.role,
             parts: [{ text: msg.content }]
         }));
         const resp = await ai.models.generateContent({
